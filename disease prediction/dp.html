@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Assistant</title>
+    <link rel="stylesheet" href="dp.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Health Assistant</h1>
+            <nav>
+                <ul>
+                    <li><a href="#diabetes">Diabetes Prediction</a></li>
+                    <li><a href="#heart-disease">Heart Disease Prediction</a></li>
+                    <li><a href="#parkinsons">Parkinson's Prediction</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section id="diabetes" class="prediction-section">
+            <h2>Diabetes Prediction</h2>
+            <form id="diabetes-form">
+                <label for="pregnancies">Number of Pregnancies:</label>
+                <input type="number" id="pregnancies" name="pregnancies" required>
+
+                <label for="glucose">Glucose Level:</label>
+                <input type="number" id="glucose" name="glucose" required>
+
+                <label for="blood-pressure">Blood Pressure:</label>
+                <input type="number" id="blood-pressure" name="blood-pressure" required>
+
+                <label for="skin-thickness">Skin Thickness:</label>
+                <input type="number" id="skin-thickness" name="skin-thickness" required>
+
+                <label for="insulin">Insulin Level:</label>
+                <input type="number" id="insulin" name="insulin" required>
+
+                <label for="bmi">BMI:</label>
+                <input type="number" step="0.1" id="bmi" name="bmi" required>
+
+                <label for="pedigree">Diabetes Pedigree Function:</label>
+                <input type="number" step="0.01" id="pedigree" name="pedigree" required>
+
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" required>
+
+                <button type="button" onclick="predictDiabetes()">Get Prediction</button>
+                <div id="diabetes-result"></div>
+            </form>
+        </section>
+
+        <section id="heart-disease" class="prediction-section">
+            <h2>Heart Disease Prediction</h2>
+            <form id="heart-form">
+                <label for="age-heart">Age:</label>
+                <input type="number" id="age-heart" name="age-heart" required>
+
+                <label for="sex">Sex:</label>
+                <select id="sex" name="sex" required>
+                    <option value="0">Female</option>
+                    <option value="1">Male</option>
+                </select>
+
+                <label for="cp">Chest Pain Types:</label>
+                <select id="cp" name="cp" required>
+                    <option value="0">Type 0</option>
+                    <option value="1">Type 1</option>
+                    <option value="2">Type 2</option>
+                    <option value="3">Type 3</option>
+                </select>
+
+                <label for="trestbps">Resting Blood Pressure:</label>
+                <input type="number" id="trestbps" name="trestbps" required>
+
+                <label for="chol">Serum Cholestoral:</label>
+                <input type="number" id="chol" name="chol" required>
+
+                <label for="fbs">Fasting Blood Sugar > 120 mg/dl:</label>
+                <select id="fbs" name="fbs" required>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+
+                <label for="restecg">Resting Electrocardiographic Results:</label>
+                <select id="restecg" name="restecg" required>
+                    <option value="0">Normal</option>
+                    <option value="1">Having ST-T wave abnormality</option>
+                    <option value="2">Showing probable or definite left ventricular hypertrophy</option>
+                </select>
+
+                <label for="thalach">Maximum Heart Rate Achieved:</label>
+                <input type="number" id="thalach" name="thalach" required>
+
+                <label for="exang">Exercise Induced Angina:</label>
+                <select id="exang" name="exang" required>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+
+                <label for="oldpeak">ST Depression Induced by Exercise:</label>
+                <input type="number" step="0.1" id="oldpeak" name="oldpeak" required>
+
+                <label for="slope">Slope of the Peak Exercise ST Segment:</label>
+                <select id="slope" name="slope" required>
+                    <option value="0">Up</option>
+                    <option value="1">Flat</option>
+                    <option value="2">Down</option>
+                </select>
+
+                <label for="ca">Major Vessels Colored by Flourosopy:</label>
+                <select id="ca" name="ca" required>
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+
+                <label for="thal">Thalassemia:</label>
+                <select id="thal" name="thal" required>
+                    <option value="0">Normal</option>
+                    <option value="1">Fixed Defect</option>
+                    <option value="2">Reversible Defect</option>
+                </select>
+
+                <button type="button" onclick="predictHeartDisease()">Get Prediction</button>
+                <div id="heart-result"></div>
+            </form>
+        </section>
+
+        <section id="parkinsons" class="prediction-section">
+            <h2>Parkinson's Prediction</h2>
+            <form id="parkinsons-form">
+                <label for="fo">MDVP:Fo(Hz):</label>
+                <input type="number" id="fo" name="fo" required>
+
+                <label for="fhi">MDVP:Fhi(Hz):</label>
+                <input type="number" id="fhi" name="fhi" required>
+
+                <label for="flo">MDVP:Flo(Hz):</label>
+                <input type="number" id="flo" name="flo" required>
+
+                <label for="jitter-percent">MDVP:Jitter(%):</label>
+                <input type="number" id="jitter-percent" name="jitter-percent" required>
+
+                <label for="jitter-abs">MDVP:Jitter(Abs):</label>
+                <input type="number" id="jitter-abs" name="jitter-abs" required>
+
+                <label for="rap">MDVP:RAP:</label>
+                <input type="number" id="rap" name="rap" required>
+
+                <label for="ppq">MDVP:PPQ:</label>
+                <input type="number" id="ppq" name="ppq" required>
+
+                <label for="ddp">Jitter:DDP:</label>
+                <input type="number" id="ddp" name="ddp" required>
+
+                <label for="shimmer">MDVP:Shimmer:</label>
+                <input type="number" id="shimmer" name="shimmer" required>
+
+                <label for="shimmer-db">MDVP:Shimmer(dB):</label>
+                <input type="number" id="shimmer-db" name="shimmer-db" required>
+
+                <label for="apq3">Shimmer:APQ3:</label>
+                <input type="number" id="apq3" name="apq3" required>
+
+                <label for="apq5">Shimmer:APQ5:</label>
+                <input type="number" id="apq5" name="apq5" required>
+
+                <label for="apq">MDVP:APQ:</label>
+                <input type="number" id="apq" name="apq" required>
+
+                <label for="dda">Shimmer:DDA:</label>
+                <input type="number" id="dda" name="dda" required>
+
+                <label for="nhr">NHR:</label>
+                <input type="number" id="nhr" name="nhr" required>
+
+                <label for="hnr">HNR:</label>
+                <input type="number" id="hnr" name="hnr" required>
+
+                <label for="rpde">RPDE:</label>
+                <input type="number" id="rpde" name="rpde" required>
+
+                <label for="dfa">DFA:</label>
+                <input type="number" id="dfa" name="dfa" required>
+
+                <label for="spread1">spread1:</label>
+                <input type="number" id="spread1" name="spread1" required>
+
+                <label for="spread2">spread2:</label>
+                <input type="number" id="spread2" name="spread2" required>
+
+                <label for="d2">D2:</label>
+                <input type="number" id="d2" name="d2" required>
+
+                <label for="ppe">PPE:</label>
+                <input type="number" id="ppe" name="ppe" required>
+
+                <button type="button" onclick="predictParkinsons()">Get Prediction</button>
+                <div id="parkinsons-result"></div>
+            </form>
+        </section>
+    </div>
+
+    <script src="dp.js"></script>
+</body>
+</html>

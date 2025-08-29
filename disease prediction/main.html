@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Disease Predictor</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Disease Predictor</h1>
+        <input type="text" id="patientName" placeholder="Name of the Patient">
+        
+        <div class="symptom-select">
+            <h3>Select Symptoms</h3>
+            <select id="symptom1">
+                <option value="">Select Symptom 1</option>
+                {% for symptom in symptoms %}
+                <option value="{{ symptom }}">{{ symptom }}</option>
+                {% endfor %}
+            </select>
+            <select id="symptom2">
+                <option value="">Select Symptom 2</option>
+                {% for symptom in symptoms %}
+                <option value="{{ symptom }}">{{ symptom }}</option>
+                {% endfor %}
+            </select>
+            <select id="symptom3">
+                <option value="">Select Symptom 3</option>
+                {% for symptom in symptoms %}
+                <option value="{{ symptom }}">{{ symptom }}</option>
+                {% endfor %}
+            </select>
+            <select id="symptom4">
+                <option value="">Select Symptom 4</option>
+                {% for symptom in symptoms %}
+                <option value="{{ symptom }}">{{ symptom }}</option>
+                {% endfor %}
+            </select>
+            <select id="symptom5">
+                <option value="">Select Symptom 5</option>
+                {% for symptom in symptoms %}
+                <option value="{{ symptom }}">{{ symptom }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button onclick="makePrediction()">Predict</button>
+
+        <h2>Predictions:</h2>
+        <div id="predictions">
+            <p id="dt-prediction">Decision Tree: </p>
+            <p id="rf-prediction">Random Forest: </p>
+            <p id="nb-prediction">Naive Bayes: </p>
+        </div>
+    </div>
+    
+    <script src="{main.js}"></script>
+</body>
+</html>
